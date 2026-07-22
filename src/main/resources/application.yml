@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: task-manager-api
+  profiles:
+    active: dev
+
+# JWT settings shared across profiles (override the secret via environment variable in production)
+security:
+  jwt:
+    # Base64-encoded 256-bit secret. Override in production with a strong, private value.
+    secret: ${JWT_SECRET:c2VjdXJlLWRldi1zZWNyZXQtY2hhbmdlLW1lLXBsZWFzZS1pbi1wcm9kdWN0aW9u}
+    # Token time-to-live in milliseconds (default: 24h)
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+# OpenAPI / Swagger UI
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always

@@ -1,0 +1,17 @@
+# PostgreSQL profile — production-ready configuration.
+# Activate with: --spring.profiles.active=postgres (or SPRING_PROFILES_ACTIVE=postgres)
+# All values can be overridden via environment variables (used by docker-compose).
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/taskmanager}
+    driver-class-name: org.postgresql.Driver
+    username: ${SPRING_DATASOURCE_USERNAME:taskmanager}
+    password: ${SPRING_DATASOURCE_PASSWORD:taskmanager}
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false

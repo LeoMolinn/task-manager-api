@@ -18,24 +18,24 @@
 
 ## 🇧🇷 Português
 
-### 📋 Descrição
+### Descrição
 
 API REST para gerenciamento de tarefas pessoais. Cada usuário se cadastra, autentica-se via **JWT** e gerencia apenas as **suas próprias tarefas** — um usuário nunca enxerga ou altera as tarefas de outro. O projeto foi desenvolvido com foco em **boas práticas**, **arquitetura em camadas** e **cobertura de testes**, servindo como demonstração de competências de back-end.
 
-### ✨ Funcionalidades
+### Funcionalidades
 
-- 🔐 **Autenticação JWT** — cadastro e login com senha criptografada em **BCrypt**
-- ✅ **CRUD completo de tarefas** — título, descrição, status, prioridade, data de criação e vencimento
-- 👤 **Isolamento por usuário** — cada tarefa é vinculada ao seu dono
-- 🛡️ **Endpoints protegidos** — acesso somente com token válido
-- 📥 **Validação de entrada** (Bean Validation) com mensagens claras
-- 🧯 **Tratamento global de exceções** com respostas de erro padronizadas
-- 📚 **Documentação interativa** com Swagger / OpenAPI
-- 🧪 **Testes unitários e de integração** (JUnit 5, Mockito, MockMvc)
-- 🐳 **Docker + docker-compose** (aplicação + PostgreSQL)
-- 🗄️ **H2 em memória** para desenvolvimento e **PostgreSQL** pronto para produção
+- **Autenticação JWT** — cadastro e login com senha criptografada em **BCrypt**
+- **CRUD completo de tarefas** — título, descrição, status, prioridade, data de criação e vencimento
+- **Isolamento por usuário** — cada tarefa é vinculada ao seu dono
+- **Endpoints protegidos** — acesso somente com token válido
+- **Validação de entrada** (Bean Validation) com mensagens claras
+- **Tratamento global de exceções** com respostas de erro padronizadas
+- **Documentação interativa** com Swagger / OpenAPI
+- **Testes unitários e de integração** (JUnit 5, Mockito, MockMvc)
+- **Docker + docker-compose** (aplicação + PostgreSQL)
+- **H2 em memória** para desenvolvimento e **PostgreSQL** pronto para produção
 
-### 🛠️ Stack
+###  Stack
 
 | Categoria | Tecnologia |
 |-----------|------------|
@@ -49,7 +49,7 @@ API REST para gerenciamento de tarefas pessoais. Cada usuário se cadastra, aute
 | Build | Maven |
 | Container | Docker, Docker Compose |
 
-### 🏛️ Arquitetura
+### Arquitetura
 
 O projeto segue uma **arquitetura em camadas** com separação clara de responsabilidades. As entidades JPA **nunca são expostas** diretamente — toda entrada e saída da API passa por **DTOs**.
 
@@ -86,7 +86,7 @@ Camadas transversais:
 
 **Fluxo de autenticação:** o cliente se cadastra ou faz login → recebe um **JWT** → envia o token no header `Authorization: Bearer <token>` → o `JwtAuthenticationFilter` valida o token a cada requisição e popula o contexto de segurança.
 
-### 🚀 Como rodar localmente
+### Como rodar localmente
 
 #### Pré-requisitos
 
@@ -115,7 +115,7 @@ docker compose up --build
 
 Isso inicia dois containers: `task-manager-db` (PostgreSQL 16) e `task-manager-api` (a aplicação, no perfil `postgres`).
 
-### 📖 Documentação da API (Swagger)
+### Documentação da API (Swagger)
 
 Com a aplicação rodando, acesse:
 
@@ -218,7 +218,7 @@ curl -X DELETE http://localhost:8080/api/tasks/1 \
   -H "Authorization: Bearer $TOKEN"
 ```
 
-### 🧪 Testes
+### Testes
 
 ```bash
 # Testes unitários (Surefire)
@@ -230,7 +230,7 @@ mvn verify
 
 O projeto separa **testes unitários** (`*Test`, com Mockito) de **testes de integração** (`*IT`, com MockMvc e contexto Spring completo), seguindo a convenção Maven Surefire/Failsafe.
 
-### 📁 Estrutura do projeto
+### Estrutura do projeto
 
 ```
 task-manager-api/
@@ -255,24 +255,24 @@ task-manager-api/
 
 ## 🇺🇸 English
 
-### 📋 Overview
+### Overview
 
 A REST API for personal task management. Each user registers, authenticates via **JWT**, and manages **only their own tasks** — a user can never see or modify another user's tasks. The project was built with a focus on **best practices**, **layered architecture**, and **test coverage**, serving as a back-end skills showcase.
 
-### ✨ Features
+### Features
 
-- 🔐 **JWT authentication** — registration and login with **BCrypt**-hashed passwords
-- ✅ **Full task CRUD** — title, description, status, priority, creation and due dates
-- 👤 **Per-user isolation** — every task is bound to its owner
-- 🛡️ **Protected endpoints** — access only with a valid token
-- 📥 **Input validation** (Bean Validation) with clear messages
-- 🧯 **Global exception handling** with standardized error responses
-- 📚 **Interactive documentation** with Swagger / OpenAPI
-- 🧪 **Unit and integration tests** (JUnit 5, Mockito, MockMvc)
-- 🐳 **Docker + docker-compose** (application + PostgreSQL)
-- 🗄️ **In-memory H2** for development and **PostgreSQL** ready for production
+- **JWT authentication** — registration and login with **BCrypt**-hashed passwords
+- **Full task CRUD** — title, description, status, priority, creation and due dates
+- **Per-user isolation** — every task is bound to its owner
+- **Protected endpoints** — access only with a valid token
+- **Input validation** (Bean Validation) with clear messages
+- **Global exception handling** with standardized error responses
+- **Interactive documentation** with Swagger / OpenAPI
+- **Unit and integration tests** (JUnit 5, Mockito, MockMvc)
+- **Docker + docker-compose** (application + PostgreSQL)
+- **In-memory H2** for development and **PostgreSQL** ready for production
 
-### 🛠️ Tech stack
+### Tech stack
 
 | Category | Technology |
 |----------|------------|
@@ -286,7 +286,7 @@ A REST API for personal task management. Each user registers, authenticates via 
 | Build | Maven |
 | Container | Docker, Docker Compose |
 
-### 🏛️ Architecture
+### Architecture
 
 The project follows a **layered architecture** with clear separation of concerns. JPA entities are **never exposed** directly — all API input and output goes through **DTOs**.
 
@@ -323,7 +323,7 @@ Cross-cutting layers:
 
 **Authentication flow:** the client registers or logs in → receives a **JWT** → sends it in the `Authorization: Bearer <token>` header → the `JwtAuthenticationFilter` validates the token on every request and populates the security context.
 
-### 🚀 Running locally
+### Running locally
 
 #### Prerequisites
 
@@ -348,7 +348,7 @@ docker compose up --build
 
 This starts two containers: `task-manager-db` (PostgreSQL 16) and `task-manager-api` (the application, running the `postgres` profile).
 
-### 📖 API documentation (Swagger)
+### API documentation (Swagger)
 
 With the application running:
 
@@ -357,7 +357,7 @@ With the application running:
 
 In Swagger UI, click **Authorize** and paste your token to try the protected endpoints.
 
-### 🔗 Endpoints
+### Endpoints
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|:----:|-------------|
@@ -369,7 +369,7 @@ In Swagger UI, click **Authorize** and paste your token to try the protected end
 | `PUT` | `/api/tasks/{id}` | ✅ | Update an existing task |
 | `DELETE` | `/api/tasks/{id}` | ✅ | Delete a task |
 
-### 📡 Request examples (curl)
+### Request examples (curl)
 
 **1. Register a user** (returns the token)
 
@@ -416,7 +416,7 @@ curl http://localhost:8080/api/tasks -H "Authorization: Bearer $TOKEN"
 
 **5. Update / 6. Delete** — same pattern with `PUT /api/tasks/{id}` and `DELETE /api/tasks/{id}`.
 
-### 🧪 Testing
+### Testing
 
 ```bash
 mvn test      # unit tests (Surefire)
@@ -427,18 +427,18 @@ Unit tests (`*Test`, Mockito) are separated from integration tests (`*IT`, MockM
 
 ---
 
-## 👤 Sobre o autor / About the author
+## Sobre o autor / About the author
 
 **Leonardo Molin de Andrade**
-Desenvolvedor Back-end Júnior · Junior Back-end Developer
+Desenvolvedor Back-end Júnior · Bacharelado em Ciências da Computação
 
-- 💼 LinkedIn: [Leonardo Molin de Andrade](https://www.linkedin.com/in/) <!-- adicione o link do seu perfil aqui -->
-- 🐙 GitHub: [@LeoMolinn](https://github.com/LeoMolinn)
-- 📧 Email: <!-- seu-email@example.com -->
+- LinkedIn: [Leonardo Molin de Andrade](https://www.linkedin.com/in/leonardo-molin-de-andrade/) 
+- GitHub: [@LeoMolinn](https://github.com/LeoMolinn)
+- Email: lmolindeandrade@gmail.com
 
 > 🇧🇷 Projeto desenvolvido como parte do meu portfólio profissional. Feedbacks são muito bem-vindos!
 > 🇺🇸 Built as part of my professional portfolio. Feedback is very welcome!
 
-## 📄 Licença / License
+## Licença / License
 
 Distribuído sob a licença MIT. Veja [`LICENSE`](LICENSE) para mais detalhes. / Distributed under the MIT License. See [`LICENSE`](LICENSE) for details.

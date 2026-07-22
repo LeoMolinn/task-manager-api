@@ -90,7 +90,7 @@ Camadas transversais:
 
 #### Pré-requisitos
 
-- **Java 21** e **Maven 3.9+** (para rodar sem Docker)
+- **Java 21** (para rodar sem Docker — não precisa ter Maven instalado, o projeto inclui o **Maven Wrapper**)
 - **Docker** e **Docker Compose** (para rodar com containers)
 
 #### Opção 1 — Sem Docker (H2 em memória)
@@ -101,8 +101,10 @@ git clone https://github.com/LeoMolinn/task-manager-api.git
 cd task-manager-api
 
 # Rodar a aplicação (perfil dev + H2, padrão)
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
+
+> No Windows, use `mvnw.cmd` no lugar de `./mvnw`.
 
 A API sobe em **http://localhost:8080**. O console do H2 fica em `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:taskmanager`, usuário `sa`, sem senha).
 
@@ -222,10 +224,10 @@ curl -X DELETE http://localhost:8080/api/tasks/1 \
 
 ```bash
 # Testes unitários (Surefire)
-mvn test
+./mvnw test
 
 # Testes unitários + integração (Failsafe)
-mvn verify
+./mvnw verify
 ```
 
 O projeto separa **testes unitários** (`*Test`, com Mockito) de **testes de integração** (`*IT`, com MockMvc e contexto Spring completo), seguindo a convenção Maven Surefire/Failsafe.
@@ -248,6 +250,7 @@ task-manager-api/
 ├── src/test/            # Testes unitários e de integração
 ├── Dockerfile           # Build multi-stage
 ├── docker-compose.yml   # App + PostgreSQL
+├── mvnw / mvnw.cmd      # Maven Wrapper (Linux/Mac · Windows)
 └── pom.xml
 ```
 
@@ -327,7 +330,7 @@ Cross-cutting layers:
 
 #### Prerequisites
 
-- **Java 21** and **Maven 3.9+** (to run without Docker)
+- **Java 21** (to run without Docker — no Maven installation needed, the project ships the **Maven Wrapper**)
 - **Docker** and **Docker Compose** (to run with containers)
 
 #### Option 1 — Without Docker (in-memory H2)
@@ -335,8 +338,10 @@ Cross-cutting layers:
 ```bash
 git clone https://github.com/LeoMolinn/task-manager-api.git
 cd task-manager-api
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
+
+> On Windows, use `mvnw.cmd` instead of `./mvnw`.
 
 The API starts at **http://localhost:8080**. The H2 console is at `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:taskmanager`, user `sa`, no password).
 
@@ -419,8 +424,8 @@ curl http://localhost:8080/api/tasks -H "Authorization: Bearer $TOKEN"
 ### Testing
 
 ```bash
-mvn test      # unit tests (Surefire)
-mvn verify    # unit + integration tests (Failsafe)
+./mvnw test      # unit tests (Surefire)
+./mvnw verify    # unit + integration tests (Failsafe)
 ```
 
 Unit tests (`*Test`, Mockito) are separated from integration tests (`*IT`, MockMvc with a full Spring context), following the Maven Surefire/Failsafe convention.
